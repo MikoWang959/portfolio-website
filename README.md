@@ -4,7 +4,7 @@ A responsive, single-page portfolio using white and black in light and dark mode
 
 ## Preview
 
-Open `index.html` in a browser. Project and portrait images load from the existing portfolio's Wix media domain; display fonts load from Google Fonts.
+Open `index.html` in a browser. Project and portrait images load from the existing portfolio's domain; display fonts load from Google Fonts.
 
 ## Interactions
 
