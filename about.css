@@ -123,3 +123,9 @@ html[data-theme="dark"] .brand-card-mark img{filter:brightness(0) invert(1);opac
 .brand-grid .brand-card:nth-child(1) img{transform:scale(.9)}
 .brand-grid .brand-card:nth-child(6) img{transform:scale(.75)}
 .brand-grid .brand-card:nth-child(22) img{transform:scale(.9)}
+
+/* Keep each feature row balanced and keep the publisher label with its arrow. */
+.feature-row{grid-template-columns:55px minmax(0,1fr) max-content}
+.feature-row strong{min-width:0}
+.feature-row em{white-space:nowrap}
+@media(max-width:650px){.feature-row{grid-template-columns:34px minmax(0,1fr);gap:9px}.feature-row em{grid-column:2;text-align:left}}
