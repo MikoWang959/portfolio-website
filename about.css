@@ -129,3 +129,23 @@ html[data-theme="dark"] .brand-card-mark img{filter:brightness(0) invert(1);opac
 .feature-row strong{min-width:0}
 .feature-row em{white-space:nowrap}
 @media(max-width:650px){.feature-row{grid-template-columns:34px minmax(0,1fr);gap:9px}.feature-row em{grid-column:2;text-align:left}}
+
+/* Tighten the About intro rhythm so the resume action follows the copy cleanly. */
+@media(min-width:651px){
+  .about-hero-copy{display:flex;flex-direction:column;align-items:flex-start}
+  .about-hero-copy p{width:100%;margin-bottom:14px}
+  .about-hero-copy p:last-of-type{margin-bottom:12px}
+  .about-hero-copy .about-contact-link{align-self:flex-start;margin-top:0}
+}
+
+/* Align the About intro and resume with the LOCATION fact below on wide screens. */
+@media(min-width:1001px){.about-hero-copy{padding-left:clamp(0px,4vw,62px)}}
+
+/* Match the tablet intro column to the Focus/Contact column and tighten wrapped name. */
+@media(min-width:651px) and (max-width:1000px){
+  .about-hero-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+}
+@media(max-width:1000px){
+  .about-hero-title h1{display:flex;flex-direction:column;align-items:flex-start;gap:clamp(8px,1vw,12px);font-size:clamp(72px,13vw,130px);line-height:.92}
+  .about-hero-title h1 small{vertical-align:baseline;line-height:1;margin:0}
+}
