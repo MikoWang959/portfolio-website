@@ -75,6 +75,8 @@ body.menu-open .site-header .brand,body.menu-open .theme-toggle{color:var(--bg)}
 .statement-section{padding:clamp(74px,10vw,138px) var(--pad);display:grid;grid-template-columns:minmax(0,1.45fr) minmax(270px,.55fr);gap:clamp(32px,6vw,86px);align-items:end;border-bottom:1px solid var(--line)}
 .statement-section h2{font:clamp(48px,7.3vw,104px)/.98 var(--display);letter-spacing:-.012em;max-width:900px;margin:0}
 .statement-section p{font:16px/1.65 var(--font);color:var(--muted);max-width:440px;margin:0 0 7px}
+.statement-copy-break{display:none}
+@media(min-width:1200px){.statement-section{grid-template-columns:minmax(0,1fr) 400px;gap:clamp(32px,4vw,56px)}.statement-section p{max-width:400px}.statement-copy-break{display:block}}
 .contact-section h3{margin-top:42px}
 @media(max-width:760px){.about-grid{grid-template-columns:1fr;gap:25px}.statement-section{grid-template-columns:1fr;gap:25px;padding-top:72px;padding-bottom:76px}.statement-section h2{font-size:clamp(44px,10vw,72px)}.statement-section p{margin-left:auto}.contact-section h3{margin-top:34px}}
 @media(max-width:390px){.statement-section h2{font-size:clamp(42px,11vw,56px)}}
