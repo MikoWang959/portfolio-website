@@ -1,0 +1,62 @@
+body.portfolio-page{background:var(--bg)}
+.portfolio-main{padding:0 var(--pad)}
+.portfolio-intro{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(270px,.75fr);gap:clamp(32px,7vw,112px);align-items:end;padding:clamp(58px,8vw,112px) 0 clamp(42px,6vw,80px);border-bottom:1px solid var(--line)}
+.portfolio-intro .kicker,.portfolio-endnote .kicker{font:14px var(--mono);color:var(--muted);letter-spacing:.04em;margin:0 0 26px}
+.portfolio-intro h1{font:clamp(76px,11.7vw,164px)/.88 var(--display);letter-spacing:-.025em;margin:0;text-transform:uppercase}
+.portfolio-intro h1 em{font-style:normal;color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+.portfolio-intro-copy{max-width:430px;margin:0 0 8px auto}
+.portfolio-intro-copy>p{font:clamp(18px,2vw,24px)/1.55 var(--font);color:var(--muted);margin:0 0 30px}
+.portfolio-download,.portfolio-endnote>a{display:inline-flex;align-items:center;gap:28px;padding:0 0 9px;border-bottom:1px solid var(--ink);color:var(--ink);font:15px var(--mono);text-decoration:none;transition:color .2s,border-color .2s}
+.portfolio-download:hover,.portfolio-endnote>a:hover{color:var(--accent);border-color:var(--accent)}
+.portfolio-download b,.portfolio-endnote>a b{font:24px var(--font);line-height:1}
+.flipbook-section{max-width:1400px;margin:0 auto;padding:clamp(112px,11vw,150px) 0 35px}
+.flipbook-meta{display:flex;justify-content:space-between;gap:16px;padding:0 0 13px;border-bottom:1px solid var(--line);color:var(--muted);font:13px var(--mono);letter-spacing:.025em}
+.flipbook-frame{padding:clamp(8px,1.5vw,18px);background:var(--soft);border:1px solid var(--line)}
+.flipbook-stage{position:relative;isolation:isolate;width:100%;aspect-ratio:16/9;overflow:hidden;perspective:2200px;background:#111;box-shadow:0 18px 50px rgba(0,0,0,.15);touch-action:pan-y;user-select:none}
+.book-page-base,.page-face img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#111}
+.book-page-base{z-index:1}
+.pdf-link-layer{position:absolute;z-index:2;inset:0;pointer-events:none}
+.pdf-link-hotspot{position:absolute;display:block;pointer-events:auto;background:transparent;border-radius:1px}
+.pdf-link-hotspot:focus-visible{outline:2px solid var(--accent);outline-offset:1px;background:rgba(150,15,65,.08)}
+.page-turn-sheet{position:absolute;z-index:3;inset:0;visibility:hidden;transform-style:preserve-3d;pointer-events:none}
+.page-turn-sheet.is-turning{visibility:visible;animation-duration:760ms;animation-timing-function:cubic-bezier(.2,.75,.2,1);animation-fill-mode:forwards}
+.page-turn-sheet.turn-forward{transform-origin:left center;animation-name:turn-forward}
+.page-turn-sheet.turn-backward{transform-origin:right center;animation-name:turn-backward}
+.page-face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#111}
+.page-face-front{z-index:2}
+.page-face-back{transform:rotateY(180deg);z-index:1}
+.page-face-front:after,.page-face-back:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .15s;background:linear-gradient(90deg,rgba(0,0,0,.16),transparent 20%,transparent 80%,rgba(0,0,0,.12))}
+.page-turn-sheet.is-turning .page-face-front:after,.page-turn-sheet.is-turning .page-face-back:after{opacity:.7}
+@keyframes turn-forward{0%{transform:rotateY(0)}100%{transform:rotateY(-180deg)}}
+@keyframes turn-backward{0%{transform:rotateY(0)}100%{transform:rotateY(180deg)}}
+
+.flipbook-loading{position:absolute;z-index:4;inset:0;display:grid;place-items:center;background:rgba(17,17,17,.86);color:#fff;font:14px var(--mono);letter-spacing:.04em}
+.flipbook-loading[hidden],.flipbook-error[hidden]{display:none!important}
+.flipbook-controls{display:grid;grid-template-columns:150px minmax(160px,1fr) 150px 52px;align-items:center;gap:clamp(10px,2vw,26px);padding:20px 0 0}
+.page-control,.viewer-control{border:0;background:none;color:var(--ink);cursor:pointer}
+.page-control{display:flex;align-items:center;gap:12px;padding:8px 0;font:12px/1 var(--mono);letter-spacing:.02em}
+.page-control span{display:block;position:relative;top:-.04em;font:32px/1 var(--font);transition:transform .2s,color .2s}.page-control small{display:inline-flex;align-items:center;line-height:1}
+.page-previous:hover span{transform:translateX(-4px);color:var(--accent)}
+.page-next{justify-content:flex-end}.page-next:hover span{transform:translateX(4px);color:var(--accent)}
+.page-control:disabled{opacity:.28;cursor:default}.page-control:disabled span{transform:none;color:var(--ink)}
+.page-scrubber-wrap{display:grid;grid-template-columns:auto minmax(40px,1fr);align-items:center;gap:16px;color:var(--muted);font:11px var(--mono)}
+.page-scrubber-wrap input{width:100%;accent-color:var(--accent);cursor:pointer}
+.page-scrubber-wrap output{min-width:65px;text-align:right;color:var(--ink);font:13px var(--mono)}
+.page-scrubber-wrap output i{font-style:normal;color:var(--muted)}
+.viewer-control{font:26px/1 var(--font);padding:6px;transition:color .2s}.viewer-control:hover{color:var(--accent)}
+.flipbook-hint{margin:13px 0 0;text-align:center;color:var(--muted);font:10px var(--mono);letter-spacing:.05em}
+.flipbook-error{padding:22px;text-align:center;color:var(--muted);font:14px var(--font)}.flipbook-error a{color:var(--accent)}
+.portfolio-endnote{display:grid;grid-template-columns:1fr 1.5fr auto;align-items:center;gap:24px;border-top:1px solid var(--line);padding:26px 0 clamp(60px,8vw,110px);margin-top:35px}
+.portfolio-endnote .kicker{margin:0}.portfolio-endnote p{margin:0;font:clamp(17px,2vw,22px)/1.4 var(--font)}
+.portfolio-endnote>a{white-space:nowrap;font-size:12px;gap:14px}
+.portfolio-page footer .footer-columns>div:first-child{display:flex;flex-direction:column;gap:10px}
+.portfolio-page:fullscreen{background:var(--bg)}
+.portfolio-page:fullscreen .site-header{display:none}
+.portfolio-page:fullscreen .portfolio-main{height:100vh;display:grid;grid-template-rows:1fr;align-items:center;padding:24px clamp(24px,5vw,90px)}
+.portfolio-page:fullscreen .portfolio-intro,.portfolio-page:fullscreen .portfolio-endnote,.portfolio-page:fullscreen footer,.portfolio-page:fullscreen .flipbook-hint{display:none}
+.portfolio-page:fullscreen .flipbook-section{width:100%;max-width:1500px;margin:auto;padding:0}
+.portfolio-page:fullscreen .flipbook-frame{padding:12px}
+.portfolio-page:fullscreen .flipbook-controls{padding-top:12px}
+@media(max-width:760px){.portfolio-intro{grid-template-columns:1fr;gap:28px;padding-top:54px}.portfolio-intro h1{font-size:clamp(68px,17vw,112px)}.portfolio-intro-copy{margin:0;max-width:520px}.flipbook-controls{grid-template-columns:auto minmax(100px,1fr) auto 42px;gap:8px}.page-control{gap:6px}.page-control small{display:none}.page-scrubber-wrap{gap:8px}.page-scrubber-wrap label{display:none}.viewer-control{font-size:23px}.flipbook-hint{font-size:8px}.portfolio-endnote{grid-template-columns:1fr auto;gap:16px}.portfolio-endnote .kicker{grid-column:1/-1}}
+@media(max-width:420px){.flipbook-frame{padding:5px}.flipbook-controls{gap:3px;padding-top:13px}.page-control span{font-size:26px}.page-scrubber-wrap{gap:4px}.viewer-control{font-size:21px}.portfolio-endnote{grid-template-columns:1fr}.portfolio-endnote>a{justify-self:start}}
+@media(prefers-reduced-motion:reduce){.page-turn-sheet.is-turning{animation-duration:1ms}.page-control span,.portfolio-download,.portfolio-endnote>a{transition:none}}

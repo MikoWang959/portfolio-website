@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#ffffff" />
+  <meta name="description" content="Browse Liying Wang's design portfolio as an interactive flipbook." />
+  <title>Portfolio — Liying Wang</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="portfolio-flipbook.css" />
+</head>
+<body class="portfolio-page">
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+  <header class="site-header" id="top"><a class="brand" href="index.html#top" aria-label="Liying Wang home">LIYING<span>®</span></a><div class="header-tools"><button class="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode"><span class="theme-icon">◐</span><span class="theme-label">DARK</span></button><button class="menu-button" aria-label="Open navigation" aria-expanded="false"><i></i><i></i></button></div></header>
+  <nav class="menu-panel" aria-label="Main navigation"><div class="menu-panel-top"><button class="menu-close" aria-label="Close navigation">×</button></div><div class="menu-links"><a href="index.html#top"><span>01</span> HOME <b>↗</b></a><a href="index.html#work"><span>02</span> SELECTED WORK <b>↗</b></a><a href="about.html"><span>03</span> ABOUT <b>↗</b></a><a href="contact.html"><span>04</span> CONTACT <b>↗</b></a></div><div class="menu-panel-foot"><span>DESIGNER</span><span>BASED IN CALIFORNIA, U.S.</span></div></nav>
+  <main class="portfolio-main">
+    <section class="flipbook-section" aria-label="Interactive portfolio flipbook">
+      <div class="flipbook-meta"><span>DESIGN PORTFOLIO</span><span id="page-status" aria-live="polite">LOADING PORTFOLIO…</span></div>
+      <div class="flipbook-frame" id="flipbook-frame">
+        <div class="flipbook-stage" id="flipbook-stage" aria-label="Portfolio pages. Use left and right arrow keys to turn pages.">
+          <img class="book-page-base" id="book-page-base" alt="Portfolio page 1 of 25" src="assets/portfolio/pages/page-01.jpg" />
+          <div class="pdf-link-layer" id="pdf-link-layer" aria-label="Clickable links from the PDF"></div>
+          <div class="page-turn-sheet" id="page-turn-sheet" aria-hidden="true"><div class="page-face page-face-front"><img id="turn-front-image" alt="" /></div><div class="page-face page-face-back"><img id="turn-back-image" alt="" /></div></div>
+          <div class="flipbook-loading" id="flipbook-loading" hidden>Preparing page 01…</div>
+        </div>
+      </div>
+      <div class="flipbook-controls" aria-label="Flipbook controls">
+        <button class="page-control page-previous" id="page-previous" type="button" aria-label="Previous page"><span>←</span><small>PREVIOUS</small></button>
+        <div class="page-scrubber-wrap"><label for="page-scrubber">PAGE</label><input id="page-scrubber" type="range" min="1" max="25" value="1" step="1" aria-label="Choose a portfolio page"></div>
+        <button class="page-control page-next" id="page-next" type="button" aria-label="Next page"><small>NEXT</small><span>→</span></button>
+        <button class="viewer-control" id="fullscreen-toggle" type="button" aria-label="Open flipbook fullscreen" title="Fullscreen">⛶</button>
+      </div>
+      <p class="flipbook-hint">USE THE ARROWS, DRAG THE PAGE SLIDER, OR SWIPE TO TURN PAGES</p>
+      <div class="flipbook-error" id="flipbook-error" role="status" hidden>Preview pages could not be loaded. <a href="assets/portfolio/Liying-Wang-Portfolio.pdf" target="_blank" rel="noreferrer">Open the PDF</a>.</div>
+    </section>
+  </main>
+  <footer><div class="footer-top"><a class="brand" href="index.html#top">LIYING<span>®</span></a><button class="back-top" type="button">BACK TO TOP ↑</button></div><div class="footer-columns"><div><a href="index.html#work">Selected Work</a><a href="about.html">About Me</a><a href="contact.html">Contact</a></div><div><a href="https://www.linkedin.com/in/liying-miko-wang" target="_blank" rel="noreferrer">LinkedIn</a><a href="https://www.instagram.com/lookup_liying" target="_blank" rel="noreferrer">Instagram</a></div><div><p>Based in California, U.S.</p><p class="studio-time"><span>PACIFIC TIME</span><time id="pacific-time" aria-live="off">--:-- PT</time></p></div></div><div class="footer-bottom"><span>© <span id="year"></span> LIYING WANG</span><span>37°43′30″N / 122°09′22″W</span></div></footer>
+  <script src="portfolio-flipbook.js"></script>
+</body>
+</html>
