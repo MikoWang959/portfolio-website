@@ -150,3 +150,38 @@ html[data-theme="dark"] .brand-card-mark img{filter:brightness(0) invert(1);opac
   .about-hero-title h1{display:flex;flex-direction:column;align-items:flex-start;gap:clamp(8px,1vw,12px);font-size:clamp(72px,13vw,130px);line-height:.92}
   .about-hero-title h1 small{vertical-align:baseline;line-height:1;margin:0}
 }
+
+.cv-role-history{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.cv-role-title{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin:0 0 12px}
+.cv-role-title h4{font:600 clamp(16px,1.7vw,20px)/1.25 var(--font);margin:0}
+.cv-role-title span{font:13px var(--mono);color:var(--muted);white-space:nowrap}
+@media(max-width:760px){.cv-role-title{align-items:flex-start;flex-direction:column;gap:4px}}
+
+/* Keep About CV labels, awards, and press titles on one shared mobile text column. */
+@media(max-width:650px){
+  .skill-group{grid-template-columns:clamp(100px,19.7vw,127px) minmax(0,1fr);gap:20px}
+  .award-row{grid-template-columns:clamp(100px,19.7vw,127px) minmax(0,1fr);gap:20px}
+  .feature-row{grid-template-columns:clamp(100px,19.7vw,127px) minmax(0,1fr);gap:20px}
+  .feature-row em{grid-column:2;text-align:left}
+}
+
+/* Cisco remains one employer entry; its role titles follow the site's experience heading style. */
+.cv-role-title h4{font:clamp(24px,3vw,37px)/1.05 var(--display);text-transform:uppercase;margin:0}
+
+/* Keep Cisco's two roles together under their separate dates in the shared CV grid. */
+.cv-role-history{margin-top:0;padding-top:0;border-top:0}
+.cv-date span{display:block}
+.cv-date span+span{margin-top:8px}
+.cv-role-meta{font:16px/1.5 var(--font);color:var(--muted);margin:0 0 14px}
+
+/* Pair each Cisco role date with its heading in the same CV row. */
+.cv-entry-cisco{grid-template-columns:1fr}
+.cv-entry-cisco .cv-role-history{display:grid;grid-template-columns:minmax(150px,.27fr) minmax(0,1fr);column-gap:clamp(20px,5vw,70px);row-gap:12px;margin:0}
+.cv-entry-cisco .cv-role-title{display:contents}
+.cv-entry-cisco .cv-role-date{font:16px var(--mono);color:var(--muted);padding-top:6px}
+.cv-entry-cisco .cv-role-title h4{grid-column:2}
+.cv-entry-cisco .cv-role-meta,.cv-entry-cisco .cv-role-history>ul{grid-column:2}
+
+/* Center each Cisco date against its paired role heading. */
+.cv-entry-cisco .cv-role-history{align-items:center}
+.cv-entry-cisco .cv-role-date{padding-top:0}
